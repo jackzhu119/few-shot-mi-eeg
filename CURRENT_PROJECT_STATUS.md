@@ -1,8 +1,10 @@
 # 论文2当前状态
 
+**2026-12-03 · PLOS ONE PONE-D-26-52050 大修。** 编辑决定为 Major Revision，返修截止日期为 2027 年 1 月 31 日。此返修沿用已提交的 Ziyuan Zhu 单作者稿，独立工作分支见[返修分析](manuscript/plos_one_major_revision_20261203/Revision_Protocol.md)。下方 BMT 和其他文稿记录保留各自的版本与时间。
+
 **2026-10-29：BMT三作者组件分析稿已获作者批准。** Ziyuan Zhu*, Sihao Liu, Haoyang Yu；三人共享重庆医科大学单位。新标题为 **Disentangling spatial-filter and classifier contributions to limited-label motor-imagery EEG recalibration**。[阅读PDF](manuscript/bmt_component_revision_20261029/BMT_Manuscript_Reading.pdf) · [Word与全部材料](manuscript/bmt_component_revision_20261029/README.md)。3图、2表，结构式摘要174词，完整正文约4,954词；通讯作者已确认三位作者批准终稿并承担责任，五位候选审稿人关系已确认；尚未在ScholarOne提交。
 
-2026-10-28双作者版及当时的两位作者批准保留于[历史目录](manuscript/bmt_submission_20261028/README.md)，不作为本次三作者导出稿的批准。作者已确认原PLOS稿件拒稿；下方按日期保留的旧记录仍表达当时的证据范围。
+2026-10-28双作者版及当时的两位作者批准保留于[历史目录](manuscript/bmt_submission_20261028/README.md)，不作为本次三作者导出稿的批准。原 PLOS ONE 稿件状态以 2026-12-03 编辑决定为准。
 
 更新日期：2026-10-29（Asia/Shanghai）。本轮以保存预测、既有统计与文献核对重构论文，未新训练、重新运行query或操作学校作业。
 

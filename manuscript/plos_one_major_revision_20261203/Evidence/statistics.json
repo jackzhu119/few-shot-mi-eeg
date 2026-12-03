@@ -1,0 +1,214 @@
+{
+  "historical_replay": {
+    "verified_rows": 12150,
+    "participants": 18,
+    "identical_labels_and_predictions": true
+  },
+  "fixed_historical_exploratory_family": [
+    {
+      "condition": "historical",
+      "contrast": "full_minus_frozen",
+      "n": 12,
+      "n_sessions": 60,
+      "sign_flip_p": 0.01953125,
+      "difference_pp": 7.421355111917725,
+      "holm_p": 0.05859375
+    },
+    {
+      "condition": "historical",
+      "contrast": "full_minus_lda",
+      "n": 12,
+      "n_sessions": 60,
+      "sign_flip_p": 0.01025390625,
+      "difference_pp": 5.471566848154868,
+      "holm_p": 0.041015625
+    },
+    {
+      "condition": "historical",
+      "contrast": "lda_minus_frozen",
+      "n": 12,
+      "n_sessions": 60,
+      "sign_flip_p": 0.26123046875,
+      "difference_pp": 1.9497882637628554,
+      "holm_p": 0.26123046875
+    },
+    {
+      "condition": "query_qc",
+      "contrast": "full_minus_frozen",
+      "n": 10,
+      "n_sessions": 50,
+      "sign_flip_p": 0.076171875,
+      "difference_pp": 5.959649142794228,
+      "holm_p": 0.15234375
+    }
+  ],
+  "ratio": {
+    "point": 0.7372732830650089,
+    "percentile95": [
+      0.4651817159344906,
+      1.274687235284586
+    ],
+    "nonpositive_denominators": 11,
+    "exactly_zero_denominators": 0,
+    "replicates": 10000
+  },
+  "mixed_models": [
+    {
+      "contrast": "full_minus_frozen",
+      "participants": 18,
+      "sessions": 90,
+      "mean_pp": 6.02985032824718,
+      "ci95_pp": [
+        2.1107149526503064,
+        9.948985703844054
+      ],
+      "converged": true,
+      "participant_intercept_variance": 0.003263906617265709,
+      "warnings": [
+        "The MLE may be on the boundary of the parameter space."
+      ]
+    },
+    {
+      "contrast": "full_minus_lda",
+      "participants": 18,
+      "sessions": 90,
+      "mean_pp": 3.2642277788980754,
+      "ci95_pp": [
+        0.4660496995613821,
+        6.062405858234768
+      ],
+      "converged": true,
+      "participant_intercept_variance": 0.0015003359256065096,
+      "warnings": [
+        "The MLE may be on the boundary of the parameter space."
+      ]
+    },
+    {
+      "contrast": "full_target_minus_matched_source",
+      "participants": 18,
+      "sessions": 90,
+      "mean_pp": 4.122011606282631,
+      "ci95_pp": [
+        0.9847560313998055,
+        7.2592671811654546
+      ],
+      "converged": true,
+      "participant_intercept_variance": 3.9245789920341934e-05,
+      "warnings": [
+        "The MLE may be on the boundary of the parameter space."
+      ]
+    },
+    {
+      "contrast": "component_by_origin_interaction",
+      "participants": 18,
+      "sessions": 90,
+      "mean_pp": 1.8712554054356816,
+      "ci95_pp": [
+        -1.0322411504520328,
+        4.774751961323395
+      ],
+      "converged": true,
+      "participant_intercept_variance": 1.5415869004525202e-10,
+      "warnings": [
+        "The MLE may be on the boundary of the parameter space."
+      ]
+    }
+  ],
+  "baseline_association": {
+    "n": 18,
+    "spearman_rho": -0.2070831380934812,
+    "two_sided_permutation_p": 0.41605839416058393,
+    "points": [
+      {
+        "subject": "sub-1",
+        "ba": 0.55,
+        "difference": -0.047105263157894726
+      },
+      {
+        "subject": "sub-10",
+        "ba": 0.75,
+        "difference": 0.036666666666666646
+      },
+      {
+        "subject": "sub-11",
+        "ba": 0.55,
+        "difference": 0.20666666666666664
+      },
+      {
+        "subject": "sub-12",
+        "ba": 0.6499999999999999,
+        "difference": 0.17263157894736839
+      },
+      {
+        "subject": "sub-13",
+        "ba": 0.55,
+        "difference": 0.06833333333333333
+      },
+      {
+        "subject": "sub-14",
+        "ba": 0.44999999999999996,
+        "difference": -0.006666666666666643
+      },
+      {
+        "subject": "sub-15",
+        "ba": 0.75,
+        "difference": -0.0020175438596491844
+      },
+      {
+        "subject": "sub-16",
+        "ba": 0.6499999999999999,
+        "difference": -0.01789473684210525
+      },
+      {
+        "subject": "sub-17",
+        "ba": 1.0,
+        "difference": 0.006666666666666643
+      },
+      {
+        "subject": "sub-18",
+        "ba": 0.6,
+        "difference": 0.043157894736842096
+      },
+      {
+        "subject": "sub-2",
+        "ba": 0.65,
+        "difference": 0.17666666666666667
+      },
+      {
+        "subject": "sub-3",
+        "ba": 0.4,
+        "difference": 0.08266787658802179
+      },
+      {
+        "subject": "sub-4",
+        "ba": 0.5,
+        "difference": 0.05481044565436581
+      },
+      {
+        "subject": "sub-5",
+        "ba": 0.7,
+        "difference": 0.004385964912280715
+      },
+      {
+        "subject": "sub-6",
+        "ba": 0.7,
+        "difference": -0.058157894736842096
+      },
+      {
+        "subject": "sub-7",
+        "ba": 0.6499999999999999,
+        "difference": 0.1
+      },
+      {
+        "subject": "sub-8",
+        "ba": 0.8,
+        "difference": 0.06833333333333336
+      },
+      {
+        "subject": "sub-9",
+        "ba": 0.55,
+        "difference": 0.19622807017543858
+      }
+    ]
+  }
+}
