@@ -17,7 +17,13 @@ The operative decision for PONE-D-26-52050 is Major Revision, issued December 3,
 | Development Full − LDA only | −1.15 | −4.94 to 2.45 | 6 / 30 |
 | Target only − Frozen | 9.95 | 3.83 to 15.75 | 12 / 60 |
 
-The strongest review-driven result is the benefit of current-session labels at matched total and classwise training counts. The original Full–Frozen result, complete-QC result and nominal 2–4 s result support the recalibration claim. The spatial component difference attenuates with complete QC, reverses in the development-cohort mean and has wider uncertainty in the timing-verified subset. In the original cohort, target-only also provides a competitive simple control. The four-person, 72-recording measured EOG diagnostic has weak held-out prediction, so it supports a limited linear-component sensitivity rather than a physiological attribution.
+The strongest review-driven result is the benefit of current-session labels at matched total and classwise training counts. The original Full–Frozen result, complete-QC result and nominal 2–4 s result support the recalibration claim. The spatial component difference attenuates with complete QC in the original window, reverses in the development-cohort mean and has wider uncertainty in the timing-verified 2–4 s subset. Target-only provides a competitive simple control. The measured EOG diagnostic comprises 72 recordings from four people and characterizes the recorded linear component.
+
+## First-half task sensitivity and filter weights
+
+The first task second ended by the midpoint of each trial with verified timing and a task duration of at least two seconds. On the common eligible trials, Full–Frozen in that window was 6.24 points (2.77 to 9.69) and Full–LDA-only was 3.05 (0.22 to 5.62) across 10 primary participants and 43 sessions. With the original amplitude flag enforced in fitting and evaluation, the estimates were 5.39 (1.44 to 9.72) and 3.57 (0.10 to 6.87) across eight participants and 29 sessions. The paired changes from the 0–5 s comparison on identical trials span zero. Early visual feedback can occur during the one-second period. These estimates describe the timing- and duration-eligible subset.
+
+Across 18 participants, the frontal share of squared filter weights changed by 1.70 points (−0.10 to 3.38) and the central share by 0.43 points (−1.97 to 2.62). Independent checks reproduced the shares from the source coefficient arrays, verified the trial identities and labels of 18,840 predictions, and recalculated 36 first-half estimates. S1 Data provides the retained and excluded trials, fit identities and figures.
 
 ## Completion and checks
 

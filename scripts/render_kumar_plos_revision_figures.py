@@ -3,17 +3,20 @@
 from __future__ import annotations
 
 import argparse
+from io import BytesIO
 from pathlib import Path
 
 import matplotlib
 import mne
 import numpy as np
 import pandas as pd
+from PIL import Image
 from scipy.optimize import linear_sum_assignment
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
+from matplotlib.font_manager import FontProperties, fontManager  # noqa: E402
 
 BLUE = "#205878"
 TEAL = "#287F75"
@@ -21,7 +24,12 @@ GRAY = "#676D72"
 
 
 def save(figure, output: Path, name: str) -> None:
-    figure.savefig(output / (name + ".tif"), dpi=600, pil_kwargs={"compression": "tiff_lzw"})
+    with BytesIO() as raster:
+        figure.savefig(raster, format="png", dpi=600, facecolor="white")
+        raster.seek(0)
+        with Image.open(raster) as image:
+            with image.convert("RGB") as flattened:
+                flattened.save(output / (name + ".tif"), compression="tiff_lzw", dpi=(600, 600))
     for extension in ("pdf", "svg"):
         figure.savefig(output / f"{name}.{extension}")
 
@@ -178,10 +186,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("statistics", "results", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--arial-font", type=Path, help="Arial regular TTF for the submission figures")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 9, "svg.fonttype": "none",
-                         "pdf.fonttype": 42, "axes.labelsize": 9, "xtick.labelsize": 8})
+    family = "Liberation Sans"
+    if args.arial_font:
+        family = FontProperties(fname=args.arial_font).get_name()
+        if family != "Arial":
+            parser.error("--arial-font must contain the Arial font")
+        fontManager.addfont(args.arial_font)
+    plt.rcParams.update({"font.family": family, "font.size": 9, "svg.fonttype": "none",
+                         "pdf.fonttype": 42, "axes.labelsize": 9, "xtick.labelsize": 8,
+                         "ytick.labelsize": 8})
     mne.set_log_level("ERROR")
     summary = pd.read_csv(args.statistics / "contrast_summary.csv")
     people = pd.read_csv(args.statistics / "participant_contrasts.csv")
