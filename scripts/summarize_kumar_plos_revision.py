@@ -7,13 +7,14 @@ import hashlib
 import itertools
 import json
 import warnings
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import patsy
 import statsmodels.formula.api as smf
-from scipy.stats import hypergeom, norm, rankdata, spearmanr
+from scipy.stats import hypergeom, norm, rankdata
 from statsmodels.stats.multitest import multipletests
 
 from stage_kumar_revision_source import atomic_write
@@ -228,23 +229,40 @@ def chance_tables(predictions: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
     return pd.DataFrame(references), participants
 
 
-def baseline_association(scores: pd.DataFrame, people: pd.DataFrame) -> dict:
-    baseline = scores.query("window == 'cue_0_5' and condition == 'historical' and method == 'frozen' and session == 'ses-0'")
-    target = people.query("window == 'cue_0_5' and condition == 'historical' and contrast == 'full_minus_frozen'")
-    merged = baseline[["subject", "ba"]].merge(target[["subject", "difference"]], on="subject")
-    x, y = (merged[key].to_numpy() for key in ("ba", "difference"))
-    rho = float(spearmanr(x, y).statistic)
-    x_rank = rankdata(x)
-    y_rank = rankdata(y)
+def baseline_association(points: list[dict]) -> dict:
+    # Preserve exact ties in recall fractions before assigning the average ranks.
+    x_rank = rankdata(np.asarray([row["ba"] for row in points], dtype=object))
+    y_rank = rankdata(np.asarray([row["difference"] for row in points], dtype=object))
     x_rank -= x_rank.mean()
     y_rank -= y_rank.mean()
     denom = np.linalg.norm(x_rank) * np.linalg.norm(y_rank)
     rng = np.random.default_rng(313)
-    permutations = np.argsort(rng.random((10000, len(y))), axis=1)
+    rho = float(y_rank @ x_rank / denom)
+    permutations = np.argsort(rng.random((10000, len(points))), axis=1)
     null = y_rank[permutations] @ x_rank / denom
-    return {"n": len(merged), "spearman_rho": rho,
+    return {"n": len(points), "spearman_rho": rho,
             "two_sided_permutation_p": float((1 + (abs(null) >= abs(rho) - 1e-12).sum()) / 10001),
-            "points": merged.to_dict(orient="records")}
+            "points": [{"subject": p["subject"], "ba": float(p["ba"]),
+                        "difference": float(p["difference"])} for p in points]}
+
+
+def baseline_associations(predictions: pd.DataFrame) -> dict:
+    original = predictions.query("window == 'cue_0_5' and condition == 'historical'")
+    arms = original[original["method"].isin(["frozen", "full_target"])]
+    counts = (arms.assign(correct=arms["label"].eq(arms["prediction"]))
+              .groupby(["subject", "cohort", "session", "method", "label"])["correct"]
+              .agg(["sum", "size"]).unstack("label"))
+    ba = {key: sum(Fraction(int(row["sum", c]), int(row["size", c])) for c in (0, 1)) / 2
+          for key, row in counts.iterrows()}
+    points = []
+    for subject, cohort in sorted({(key[0], key[1]) for key in ba}):
+        session_gains = [ba[subject, cohort, f"ses-{i}", "full_target"]
+                         - ba[subject, cohort, f"ses-{i}", "frozen"] for i in range(1, 6)]
+        points.append({"subject": subject, "cohort": cohort, "ba": ba[subject, cohort, "ses-0", "frozen"],
+                       "difference": sum(session_gains) / len(session_gains)})
+    primary = [point for point in points if point["cohort"] == "final_test"]
+    return {"baseline_association": baseline_association(points),
+            "baseline_association_primary": baseline_association(primary)}
 
 
 def main() -> None:
@@ -281,7 +299,7 @@ def main() -> None:
     people, summary = summarize_contrasts(sessions)
     chances, participants = chance_tables(raw)
     data = {"historical_replay": replay, **historical_stats(people),
-            "mixed_models": mixed_models(sessions), "baseline_association": baseline_association(scores, people)}
+            "mixed_models": mixed_models(sessions), **baseline_associations(raw)}
     for name, df in (("acquisition_groups", groups), ("session_scores", scores), ("session_contrasts", sessions),
                      ("participant_contrasts", people), ("contrast_summary", summary), ("chance_sessions", chances),
                      ("chance_participants", participants)):

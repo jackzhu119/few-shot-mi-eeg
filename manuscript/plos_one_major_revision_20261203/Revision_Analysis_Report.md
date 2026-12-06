@@ -35,4 +35,6 @@ The original cohort split, primary endpoint and single CSP/LDA configuration hav
 
 Existing label-budget and task-start reports were checked as historical evidence. Current results do not rely on the later neural expansion experiments or on the separate BNCI cohort. The archived external Full–LDA-only estimate was 0.19 points (−1.85 to 2.13), which does not justify a cross-dataset claim. Original EEGNet results appear in the supplement under their actual budget.
 
+The final reporting check used saved confusion counts to preserve exact ties in the source-query and target-gain ranks. Spearman rho was −0.362 (P = 0.250) for the 12 primary participants and −0.237 (P = 0.352) for all 18. It also confirmed that 21 of 60 primary Frozen session scores exceeded their conditional reference and that seven of 12 primary Frozen participants met the existing adjusted reference. Both rank analyses use the verified original trial predictions.
+
 The point-by-point response maps each item in the editor decision and both reviewer reports to the revised document. The report and data are public research materials. The submitted PDF, editor email, reviewer attachment and private editorial correspondence are retained with the author's records.
